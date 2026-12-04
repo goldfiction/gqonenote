@@ -27,6 +27,12 @@ export.json
 runscript
 .vscode/
 *.log*
+*.bat
+nohup.out
+src/
+config.ini
+processinfo.txt
+nssm.exe
 
 # Generated with release scripts
 index.d.ts
