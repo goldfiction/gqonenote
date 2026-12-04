@@ -229,9 +229,9 @@ mod.getXpathNote=(o,cb=nf)->
         #l "processing note: ",noteData
         note.path {db:o.db,doc:noteData},(e,noteXpath)->
           #l noteXpath
-          if noteXpath&&noteXpath.indexOf(o.xpath)!=-1
+          if noteXpath&&(noteXpath==o.xpath||(noteXpath.indexOf(o.xpath)!=-1))
             result=noteData
-          cb()
+          cb(e,result)
       else
         cb()
     ,(e,r)->

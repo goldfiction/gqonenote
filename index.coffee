@@ -56,7 +56,7 @@ l "argv: ",process.argv
 if process.argv[2]=="execute"
   xpath=process.argv[3]
   api.mod.getXPathScript {db:db,xpath:xpath},(e,script)->
-    api.mod.runSH {db:db,script:script,shell:"coffeescript"},(e,r)->
+    api.mod.runSH {db:db,script:script},(e,r)->
       if e
         l e
 else
