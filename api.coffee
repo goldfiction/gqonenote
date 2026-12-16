@@ -724,7 +724,7 @@ note.updateText=(o,cb=nf)->
   o.query=(o,cb=nf)->
     o.db.update {type:"note",id:cleanID(o.doc.id)},{$set:{text:o.doc.text}},{multi:false},(e,r)->
       cb(e,r)
-      db.persistence.compactDatafile()
+      o.db.persistence.compactDatafile()
   tryrun.run o.query,o,cb
 
 note.getText=(o,cb=nf)->
